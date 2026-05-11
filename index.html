@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Nishu ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8ece7;
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: #3d2a2a;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #fce4ec, #fff7f3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: 0.8s ease;
+    }
+
+    .lock-card {
+      width: 340px;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(15px);
+      border: 2px dashed #ff8fab;
+      border-radius: 28px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .lock-card::before {
+      content: '♡';
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 22px;
+      color: #ff5c8a;
+    }
+
+    h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #7b5b5b;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .pin-box {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .heart {
+      width: 42px;
+      height: 52px;
+      border-radius: 14px;
+      border: none;
+      background: rgba(255,255,255,0.8);
+      text-align: center;
+      font-size: 28px;
+      color: #ff4d7d;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .real-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    button {
+      border: none;
+      background: #ff7aa2;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ff5b8d;
+    }
+
+    .error {
+      color: #d72657;
+      margin-top: 15px;
+      font-size: 14px;
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .main {
+      padding: 40px 20px 100px;
+      max-width: 1000px;
+      margin: auto;
+      position: relative;
+    }
+
+    .doodle {
+      position: absolute;
+      font-size: 35px;
+      opacity: 0.25;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(4deg);
+      }
+    }
+
+    .hero {
+      text-align: center;
+      margin-top: 30px;
+      margin-bottom: 60px;
+    }
+
+    .hero h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 72px;
+      color: #ff5b8d;
+      line-height: 1;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .scrapbook {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+      margin-top: 40px;
+    }
+
+    .memory {
+      background: #fffaf8;
+      padding: 18px;
+      border-radius: 26px;
+      transform: rotate(-1deg);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 2px dashed #ffbfd2;
+      position: relative;
+    }
+
+    .memory:nth-child(even) {
+      transform: rotate(1deg);
+    }
+
+    .memory img {
+      width: 100%;
+      border-radius: 18px;
+      border: 6px solid white;
+      object-fit: cover;
+      height: 300px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    .photo1 {
+      object-position: center 20%;
+    }
+
+    .memory h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 38px;
+      margin-top: 15px;
+      color: #ff5b8d;
+    }
+
+    .memory p {
+      margin-top: 10px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .tape {
+      width: 90px;
+      height: 25px;
+      background: rgba(255, 225, 236, 0.7);
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-4deg);
+      border-radius: 4px;
+    }
+
+    .open-when-section {
+      margin-top: 80px;
+    }
+
+    .envelope-title {
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 58px;
+      color: #ff5b8d;
+      margin-bottom: 40px;
+    }
+
+    .scattered-envelopes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 35px;
+      margin-top: 30px;
+    }
+
+    .envelope-card {
+      background: #fff8f8;
+      border: 2px dashed #ffbfd2;
+      border-radius: 24px;
+      padding: 25px;
+      cursor: pointer;
+      transition: 0.35s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      min-height: 180px;
+      width: 260px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.03);
+    }
+
+    .tilt-left {
+      transform: rotate(-4deg);
+    }
+
+    .tilt-right {
+      transform: rotate(3deg);
+    }
+
+    .tilt-more {
+      transform: rotate(-6deg);
+    }
+
+    .tilt-small {
+      transform: rotate(2deg);
+    }
+
+    .envelope-front {
+      font-family: 'Caveat', cursive;
+      font-size: 34px;
+      color: #ff5b8d;
+      text-align: center;
+    }
+
+    .note {
+      margin-top: 20px;
+      line-height: 1.8;
+      font-size: 15px;
+      opacity: 0;
+      max-height: 0;
+      transition: 0.4s ease;
+    }
+
+    .envelope-card.open .note {
+      opacity: 1;
+      max-height: 300px;
+    }
+
+    .letter {
+      margin-top: 70px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 30px;
+      padding: 35px;
+      line-height: 2;
+      border: 2px dashed #ffc1d6;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .letter h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 54px;
+      margin-bottom: 15px;
+      color: #ff5b8d;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-family: 'Caveat', cursive;
+      font-size: 42px;
+      color: #ff4d7d;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border: 2px dashed #ffbfd2;
+      color: #ff5b8d;
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      z-index: 10;
+      transition: 0.3s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="lock-screen" id="lockScreen">
+
+    <div class="lock-card">
+
+      <h1>For Nishu ♡</h1>
+
+      <p class="subtitle">
+        Enter the secret code to unlock this little scrapbook
+      </p>
+
+      <div class="pin-box">
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+      </div>
+
+      <input
+        type="password"
+        maxlength="8"
+        class="real-input"
+        id="passwordInput"
+        autofocus
+      >
+
+      <button onclick="checkPassword()">
+        Unlock ♡
+      </button>
+
+      <div class="error" id="error">
+        Wrong code silly ♡
+      </div>
+
+    </div>
+
+  </div>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="i-wanna-be-yours.mp3" type="audio/mp3">
+  </audio>
+
+  <div class="main hidden" id="mainContent">
+
+    <div class="doodle" style="top:40px;left:40px;">♡</div>
+    <div class="doodle" style="top:500px;right:60px;">✿</div>
+    <div class="doodle" style="top:900px;left:70px;">☁</div>
+    <div class="doodle" style="bottom:200px;right:90px;">☆</div>
+
+    <section class="hero">
+
+      <h2>Hiieeeeee Nishuuuu ♡</h2>
+
+      <p>
+        One month with you and suddenly even the most random moments became special.
+        <br>
+        This tiny scrapbook is just a little reminder that you mean a lot to me.
+      </p>
+
+    </section>
+
+    <section class="scrapbook">
+
+      <div class="memory">
+
+        <div class="tape"></div>
+
+        <img src="photo1.jpg" class="photo1" alt="memory">
+
+        <h3>Our Chaos ♡</h3>
+
+        <p>
+          It’s actually crazy that it’s already been a whole month of chaos, fun,
+          bullying you in SmashKarts, random mood swings, and those dramatic
+          “HIEEEEEEESSSS” and “goooodnightttt” texts that somehow became my favorite part of the day.
+          And honestly? The best memory still has to be our date… especially that kiss ♡
+        </p>
+
+      </div>
+
+      <div class="memory">
+
+        <div class="tape"></div>
+
+        <img src="photo2.jpg" alt="memory">
+
+        <h3>My Favorite Girl</h3>
+
+        <p>
+          I think one of my favorite things about us is how even the dumbest conversations
+          become memorable. One second we’re being cute, the next we’re fighting over something stupid,
+          and then suddenly laughing again like nothing happened. It just feels easy with you ♡
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="open-when-section">
+
+      <h2 class="envelope-title">
+        Open When... ♡
+      </h2>
+
+      <div class="scattered-envelopes">
+
+        <div class="envelope-card tilt-left" onclick="toggleNote(this)">
+          <div class="envelope-front">
+            💌 Open when you miss me
+          </div>
+
+          <div class="note">
+            I know I can be annoying sometimes but you better know that no matter what,
+            I’ll always care about you a lot more than I can properly explain ♡
+          </div>
+        </div>
+
+        <div class="envelope-card tilt-right" onclick="toggleNote(this)">
+          <div class="envelope-front">
+            💌 Open when you're sad
+          </div>
+
+          <div class="note">
+            Come here idiot 🫂
+            We’ll survive whatever’s bothering you together.
+            And if not… we blame life and play SmashKarts.
+          </div>
+        </div>
+
+        <div class="envelope-card tilt-more" onclick="toggleNote(this)">
+          <div class="envelope-front">
+            💌 Open when you're overthinking
+          </div>
+
+          <div class="note">
+            Your brain creates 700 fake scenarios per second 😭
+            Relax Nishuuu.
+            You’re loved more than you realize.
+          </div>
+        </div>
+
+        <div class="envelope-card tilt-small" onclick="toggleNote(this)">
+          <div class="envelope-front">
+            💌 Open when you need a smile
+          </div>
+
+          <div class="note">
+            Just remember that somewhere out there exists a guy
+            whose favorite thing is hearing your dramatic “HIEEEEEE”
+            every single day ♡
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="letter">
+
+      <h3>To Nishu ♡</h3>
+
+      <p>
+        I know this is just one month, but honestly it already feels like you've become such an important part of my days.
+        You make normal conversations feel exciting, random moments feel warm, and somehow even silence feels comforting.
+      </p>
+
+      <p>
+        I wanted to make something instead of just sending a paragraph because this felt more special.
+        So here's our tiny little scrapbook with all the doodles, memories, chaos, and tiny little love notes included.
+      </p>
+
+      <p>
+        Happy one month to the prettiest girl ever ♡
+      </p>
+
+      <div class="signature">
+        — tera gadha ♡
+      </div>
+
+    </section>
+
+  </div>
+
+  <button class="music-btn" onclick="toggleMusic()">
+    ♫ play our song
+  </button>
+
+  <script>
+
+    window.addEventListener('load', () => {
+
+      const music = document.getElementById('bgMusic');
+
+      const playPromise = music.play();
+
+      if (playPromise !== undefined) {
+
+        playPromise.catch(() => {
+
+          console.log("Autoplay blocked");
+
+        });
+
+      }
+
+    });
+
+    const passwordInput = document.getElementById('passwordInput');
+    const hearts = document.querySelectorAll('.heart');
+
+    document.body.addEventListener('click', () => {
+      passwordInput.focus();
+    });
+
+    passwordInput.addEventListener('input', () => {
+
+      const value = passwordInput.value;
+
+      hearts.forEach((heart, index) => {
+
+        if(index < value.length) {
+          heart.textContent = '❤';
+        }
+
+        else {
+          heart.textContent = '♡';
+        }
+
+      });
+
+    });
+
+    function checkPassword() {
+
+      const password = passwordInput.value;
+
+      if(password === '13042026') {
+
+        document.getElementById('lockScreen').style.opacity = '0';
+
+        setTimeout(() => {
+
+          document.getElementById('lockScreen').style.display = 'none';
+
+          document.getElementById('mainContent').classList.remove('hidden');
+
+        }, 700);
+
+      }
+
+      else {
+
+        const error = document.getElementById('error');
+
+        error.style.opacity = '1';
+
+        passwordInput.value = '';
+
+        hearts.forEach(heart => {
+          heart.textContent = '♡';
+        });
+
+      }
+
+    }
+
+    const music = document.getElementById('bgMusic');
+
+    let playing = false;
+
+    function toggleMusic() {
+
+      if(!playing) {
+
+        music.play();
+        playing = true;
+
+      }
+
+      else {
+
+        music.pause();
+        playing = false;
+
+      }
+
+    }
+
+    function toggleNote(card) {
+      card.classList.toggle('open');
+    }
+
+    function createSparkle() {
+
+      const sparkle = document.createElement('div');
+
+      const symbols = ['✦','♡','✿','☾'];
+
+      sparkle.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+      sparkle.style.position = 'fixed';
+      sparkle.style.left = Math.random() * window.innerWidth + 'px';
+      sparkle.style.top = '-20px';
+      sparkle.style.fontSize = Math.random() * 10 + 10 + 'px';
+      sparkle.style.color = 'rgba(255, 182, 193, 0.7)';
+      sparkle.style.pointerEvents = 'none';
+      sparkle.style.zIndex = '1';
+      sparkle.style.animation = 'fall linear forwards';
+
+      const duration = Math.random() * 3 + 4;
+
+      sparkle.style.animationDuration = duration + 's';
+
+      document.body.appendChild(sparkle);
+
+      setTimeout(() => {
+        sparkle.remove();
+      }, duration * 1000);
+
+    }
+
+    setInterval(createSparkle, 800);
+
+  </script>
+
+</body>
+</html>
